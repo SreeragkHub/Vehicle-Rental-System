@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% extends 'index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DisplayStudent</title>
+</head>
+<body>
+<h1 style="text-align:center;color:black;">Display Category</h1>
+<div style="text-align:center;color:black;margin-top:30px">
+    <table style="width:100%" class="table  table-striped table-bordered table-dark">
+        <tr>
+            <th>Vehicle_Name</th>
+            <th>Category_Name</th>
+            <th>Vehicle_Company</th>
+            <th>Vehicle_Colour</th>
+            <th>Vehicle_Model</th>
+             <th>Image</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+        {% for d in data %}
+        <tr>
+            <td>{{d.Name}}</td>
+            <td>{{d.CategoryName}}</td>
+            <td>{{d.Company}}</td>
+            <td>{{d.Color}}</td>
+            <td>{{d.Model}}</td>
+            <td><img src="{{d.Image.url}}" height="100px" width="100px"></td>
+            <td>{{d.Description}}</td>
+            <td>{{d.price}}</td>
+            <td><a href="{% url 'Edit_Vehicle' v_id=d.id %}"><button class="btn btn-outline-primary">Edit</button></a>
+            <a href="{% url 'Delete_Vehicle' v_id=d.id %}"><button class="btn btn-outline-danger">Delete</button></a></td>
+        </tr>
+        {%  endfor %}
+    </table>
+</div>
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+
+</body>
+</html>
+{% endblock %}

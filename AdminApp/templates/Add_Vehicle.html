@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+{% extends 'index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>course</title>
+</head>
+<body>
+<div class="col-md-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h1 class="card-title" style="text-align:center">Add Vehicle</h1>
+                    <form class="forms-sample" method="post" action="{% url 'Save_Vehicle' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Vehicle Name</label>
+                        <input type="text" class="form-control" id="exampleInputUsername1" placeholder="VehicleName" name="vname">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleSelectGender">Category</label>
+                        <select class="form-control" id="exampleSelectGender" name="cname">
+                          <option>Select Category</option>
+                            {% for d in category %}
+                          <option>{{d.CategoryName}}</option>
+                            {% endfor %}
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Vehicle Company</label>
+                        <input type="text" class="form-control" id="exampleInputUsername1" placeholder="VehicleCompany" name="coname">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">VehicleColor</label>
+                        <input type="text" class="form-control" id="exampleInputUsername2" placeholder="VehicleColor" name="vcolor">
+                      </div>
+
+                       <div class="form-group">
+                        <label for="exampleInputUsername1">VehicleModel</label>
+                        <input type="text" class="form-control" id="exampleInputUsername3" placeholder="VehicleModel" name="vmodel">
+                      </div>
+
+                         <div class="form-group">
+                        <label for="exampleInputUsername1">Vehicle Image</label>
+                        <input type="file"  class="form-control" name="vimage">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleTextarea5">Description</label>
+                        <textarea class="form-control" id="exampleTextarea5" rows="4" name="description" placeholder="Description"></textarea>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">VehiclePrice</label>
+                        <input type="text" class="form-control" id="exampleInputUsername6" placeholder="VehiclePrice" name="price">
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+</body>
+</html>
+{% endblock %}

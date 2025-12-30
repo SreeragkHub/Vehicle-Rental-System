@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html><!DOCTYPE html>
+{% extends 'index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>course</title>
+</head>
+<body>
+<div class="col-md-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h1 class="card-title" style="text-align:center">Edit Vehicle</h1>
+                    <form class="forms-sample" method="post" action="{% url 'Update_Vehicle' v_id=vehicle.id  %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Vehicle Name</label>
+                        <input type="text" class="form-control" id="exampleInputUsername1" placeholder="VehicleName" name="vname" value="{{vehicle.Name}}">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleSelectGender">Category</label>
+                       <select class="form-control" id="exampleSelectGender" name="cname">
+                          <option>{{vehicle.CategoryName}}</option>
+                            {% for d in category %}
+                          <option>{{d.CategoryName}}</option>
+                            {% endfor %}
+                        </select>
+                      </div>
+
+                     <div class="form-group">
+                        <label for="exampleInputUsername1">Vehicle Company</label>
+                        <input type="text" class="form-control" id="exampleInputUsername1" placeholder="VehicleCompany" name="coname">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">VehicleColor</label>
+                        <input type="text" class="form-control" id="exampleInputUsername2" placeholder="VehicleColor" name="vcolor" value="{{vehicle.Color}}">
+                      </div>
+
+                       <div class="form-group">
+                        <label for="exampleInputUsername1">VehicleModel</label>
+                        <input type="text" class="form-control" id="exampleInputUsername3" placeholder="VehicleModel" name="vmodel" value="{{vehicle.Model}}">
+                      </div>
+
+                       <div class="form-group">
+                        <label for="exampleInputimage1">Vehicle Image</label>
+                         <img src="{{vehicle.Image.url}}" width="100px" height="100px">
+                        <input type="file"  class="form-control" name="pimage" value="{{vehicle.Image}}">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleTextarea5">Description</label>
+                        <textarea class="form-control" id="exampleTextarea5" rows="4" name="description" placeholder="Description">{{vehicle.Description}}</textarea>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Price</label>
+                        <input type="text" class="form-control" id="exampleInputUsername6" placeholder="ProductPrice" name="price" value="{{vehicle.Price}}">
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+</body>
+</html>
+{% endblock %}

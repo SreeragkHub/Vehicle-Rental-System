@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+{% extends 'index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>contact</title>
+        <style>
+            .scroll-container {
+                width: 100%;
+                overflow-x: scroll; /* Enables horizontal scrolling */
+                white-space: nowrap; /* Prevents content from wrapping */
+                background: lightgray;
+        }
+
+    </style>
+</head>
+<body>
+<h1 style="text-align:center;color:black;">Booking Details</h1>
+<div style="text-align:center;color:black;margin-top:30px">
+        <div class="scroll-container">
+            <table style="width:100%" class="table  table-striped table-bordered table-dark">
+                <tr>
+                    <th>Customer_Name</th>
+                    <th>Customer_Email</th>
+                    <th>Customer_Mobile</th>
+                    <th>Cutomer_Address</th>
+                    <th>Vehicle_Name</th>
+<!--                    <th>Vehicle_Model</th>-->
+                    <th>Vehicle_Colour</th>
+<!--                    <th>Vehicle_Company</th>-->
+<!--                    <th>Pickup_Location</th>-->
+<!--                    <th>Dropoff_Location</th>-->
+<!--                    <th>Pickup_Date</th>-->
+<!--                    <th>Dropoff_Date</th>-->
+                    <th>Rent_Days</th>
+                    <th>Rent_Amount</th>
+                    <th>Action</th>
+                </tr>
+                {% for d in book %}
+                <tr style="text-align:center">
+                    <td>{{d.Name}}</td>
+                    <td>{{d.Email}}</td>
+                    <td>{{d.Mobile}}</td>
+                    <td>{{d.Address}}</td>
+                    <td>{{d.C_Name}}</td>
+                    <td>{{d.C_Color}}</td>
+<!--                    <td>{{d.C_Model}}</td>-->
+<!--                    <td>{{d.C_Company}}</td>-->
+<!--                    <td>{{d.Pick_Up_Loc}}</td>-->
+<!--                    <td>{{d.Drop_Off_Loc}}</td>-->
+<!--                    <td>{{d.Pick_Up_Date}}</td>-->
+<!--                    <td>{{d.Drop_Off_Date}}</td>-->
+                    <td>{{d.Days}}</td>
+                    <td>{{d.Rent_Amt}}</td>
+                    <td><a href="{% url 'Cancel_Booking' b_id=d.id %}"><button class="btn btn-outline-danger">Cancel</button></a></td>
+                </tr>
+                {%  endfor %}
+            </table>
+        </div>
+</div>
+
+
+</body>
+</html>
+{% endblock %}

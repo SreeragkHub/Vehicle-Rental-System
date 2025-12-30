@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <title>Centered Button</title>
+    <style>
+        body {
+            background-image: url('{% static 'book.jpg' %}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #add8e6; /* Light Blue Background */
+            font-family: Arial, sans-serif;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background-color: black;
+            color: yellow;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<button type="button"  data-toggle="modal" data-target="#myModal" onclick="calculateRent()"><h1>SHOW BOOKING DETAILS</button>
+<div class="modal" tabindex="-1" role="dialog" id="myModal">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h1 style="text-align:center; background: -webkit-linear-gradient(#77f7f1, #094240);-webkit-background-clip: text;-webkit-text-fill-color: transparent;font-size: 45px;" >Thanks for Booking</h1>
+
+        <h1 style="font-size:30px;font-weight:bold; text-align:center"><u>Booking Details</u></h1>
+
+
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Customer Name : {{book.Name}} <span></span></p>
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Customer Email : {{book.Email}} <span></span></p>
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Customer Phone : {{book.Mobile}} <span></span></p>
+
+<!--          <p style="text-align:center"><span style="text-align:center; font-size: 25px; font-weight:bold ; color:rgb(35, 12, 109)" >From : {{book.Pick_Up_Loc}}  <span ></span></span> &nbsp;&nbsp;&nbsp;-&#45;&#45;&#45;&#45;&#45;&#45;&ndash;&gt;&nbsp;&nbsp;&nbsp;-->
+<!--            <span style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >To : {{book.Drop_Off_Loc}}  <span ></span></span></p>-->
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >No. of days for rent : {{book.Days}}</p>
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Pickup date : {{book.Pick_Up_Date}}</p>
+
+        <h1 style="font-size:30px;font-weight:bold; text-align:center"><u>Car Details</u></h1>
+
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Car Name: {{book.C_Name}} <span></span></p>
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Car Color  : {{book.C_Color}} <span></span></p>
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Car Model  : {{book.C_Model}} <span></span></p>
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Car Company  : {{book.C_Company}} <span></span></p>
+        <p style="text-align:center; font-size: 25px; font-weight:bold; color:rgb(35, 12, 109)" >Car PerDay Rent  : {{book.Rent_Amt}} <span></span></p><br>
+        <h1 style="font-size:45px;font-weight:bold; text-align:center;">Total Rent: <span id="totalRentDisplay">0</span></h1>
+         <form method="post" action="{% url 'Rent_cart' %}">
+             {% csrf_token %}
+             <div class="form-row">
+                 <div class="col">
+                     <input type="hidden" class="form-control" placeholder="Username" name="uname" value="{{request.session.Username}}">
+                 </div>
+                 <div class="col">
+                     <input type="hidden" class="form-control" placeholder="Carname" name="cname" value="{{book.C_Name}}">
+                 </div>
+                 <div class="col">
+                     <input type="hidden" class="form-control" id="days" placeholder="Days" name="days" value="{{book.Days}}">
+                 </div>
+                 <div class="col">
+                     <input type="hidden" class="form-control" id="rent" placeholder="Rent" name="rent" value="{{book.Rent_Amt}}">
+                 </div>
+                 <div class="col">
+                     <input type="hidden" id="total" name="total" class="form-control" placeholder="Total Price">
+                 </div>
+                 <div class="col">
+                     <button type="submit" class="btn btn-success">Save To Cart</button>
+                 </div>
+             </div>
+         </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+<!--        <button type="button" class="btn btn-primary" id="printSection">Download Receipt</button>-->
+<!--        <a href="{% url 'Payment' %}"><button type="button" class="btn btn-success">Proceed to pay</button></a>-->
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    {% if messages %}
+        {% for i in messages %}
+            {% if i.tags == 'success' %}
+                <script>
+                    swal('{{i}}','','success');
+                </script>
+            {% elif i.tags == 'error' %}
+                <script>
+                    swal('{{i}}','','error');
+                </script>
+            {% elif i.tags == 'warning' %}
+                <script>
+                    swal('{{i}}','','warning');
+                </script>
+            {% else %}
+                <script>
+                    swal('{{i}}','','info');
+                </script>
+
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+<script>
+    // Function to calculate vehicle rent based on daily rate and rental days
+const dailyRate = {{book.Rent_Amt}};
+const rentalDays =  {{book.Days}};
+function calculateRent() {
+    // Total cost = daily rate * rental days
+    const totalRent = dailyRate * rentalDays;
+    document.getElementById("totalRentDisplay").textContent = totalRent;
+}
+</script>
+<script>
+                $(document).ready(function(){
+
+                        x=document.getElementById("days").value;
+                        y=document.getElementById("rent").value;
+                        result = x*y;
+                        document.getElementById("total").value = result;
+
+
+                })
+            </script>
+</body>
+</html>

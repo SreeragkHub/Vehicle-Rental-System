@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body style="background-image:url({% static 'online-payment.jpg' %});display:flex;justify-content:center;align-items:center;">
+<form action="#" method="post">
+    {% csrf_token %}
+    <div style="text-align:center;margin-top:150px;">
+        <h1 style="color:red">PROCEED TO PAYMENT</h1>
+        <h2>{{customer.name}}</h2>
+        <img src="{% static 'payment.jpg' %}" width="100" height="100">
+        <br>
+        <button style="color:red; background-color:yellow; font-size: 30px;">make a payment</button>
+        <div> </div>
+        <div>
+            <a href="{% url 'Home' %}"><img src="{% static 'Home.png' %}" width="100" height="100"></a>
+        </div>
+    </div>
+</form>
+<script src="https://checkout.razorpay.com/v1/checkout.js"
+    data-key="rzp_test_FjUNQh3q5dhAgz"
+    data-amount="{{payy_str}}"
+    data-currency="INR"
+    data-order_id="{{payment.order_id}}"
+    data-buttontext=""
+    data-name="VehicleRentalSystem"
+    data-description="Your description"
+    data-image=""
+    data-prefill.name="abc"
+    data-prefill.email="abc@gmail.com"
+    data-theme.color="#4badeb"
+>
+</script>
+</body>

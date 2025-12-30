@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+{% extends 'Index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>course</title>
+</head>
+<body>
+<div class="col-md-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h1 class="card-title" style="text-align:center">Add Category</h1>
+                    <form class="forms-sample" method="post" action="{% url 'Save_Category' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Category Name</label>
+                        <input type="text" class="form-control" id="exampleInputUsername1" placeholder="CategoryName" name="cname">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleTextarea1">Description</label>
+                        <textarea class="form-control" id="exampleTextarea1" rows="4" name="description" placeholder="Description"></textarea>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputimage1">Category Image</label>
+                        <input type="file"  class="form-control" name="cimage">
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+</body>
+</html>
+{% endblock %}

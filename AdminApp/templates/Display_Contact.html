@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+{% extends 'index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>contact</title>
+</head>
+<body>
+ <h1 style="text-align:center;color:black;">Display Contacts</h1>
+<div style="text-align:center;color:black;margin-top:30px">
+    <table style="width:100%" class="table  table-striped table-bordered table-dark">
+        <tr>
+            <th>Contact_Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Massage</th>
+            <th>Action</th>
+        </tr>
+        {% for d in contact %}
+        <tr>
+            <td>{{d.Name}}</td>
+            <td>{{d.Email}}</td>
+            <td>{{d.Subject}}</td>
+            <td>{{d.Message}}</td>
+            <td>
+            <a href="{% url 'Contact_del' con_id=d.id %}"><button class="btn btn-outline-danger">Delete</button></a></td>
+        </tr>
+        {%  endfor %}
+    </table>
+</div>
+</body>
+</html>
+{% endblock %}
